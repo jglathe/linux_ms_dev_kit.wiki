@@ -8,6 +8,7 @@ I boot Linux from an external SSD behind a USB3.0 hub on the WDK. UEFI is set to
 * grub as bootloader
 * Ubuntu 23.10 (but this shouldn't matter)
 * Screen via miniDP
+
 This also means I haven't tried yet to boot to EL2 from nvme directly. Which might work, but can hold some surprises.
 For testing purposes, I have a VM running (lxc-VM). This runs when everything went well.
 
