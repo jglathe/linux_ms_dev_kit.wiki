@@ -1,1 +1,2 @@
-Welcome to the linux_ms_dev_kit wiki!
+# [Setting up a Windows Dev Kit 2023 with Linux](https://github.com/jglathe/linux_ms_dev_kit/wiki/Setting-up-a-Windows-Dev-Kit-2023-with-Linux)
+# [Booting up Qualcomm SC8280XP with Linux on EL2](https://github.com/jglathe/linux_ms_dev_kit/wiki/Booting-up-Qualcomm-SC8280XP-with-Linux-on-EL2)
