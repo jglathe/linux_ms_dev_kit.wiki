@@ -11,7 +11,7 @@ I boot Linux from an external SSD behind a USB3.0 hub on the WDK. UEFI is set to
 * Ubuntu 23.10 (but this shouldn't matter)
 * Screen via miniDP
 
-This also means I haven't tried yet to boot to EL2 from nvme directly. Which might work, but can hold some surprises.
+Booting directly from internal SSD works, too.
 For testing purposes, I have a VM running (lxc-VM). This runs when everything went well.
 
 ![Screenshot from 2024-03-08 22-29-05](https://github.com/jglathe/linux_ms_dev_kit/assets/33185912/78ffa5db-ee34-4a10-bc32-ac58e34d9165)
@@ -23,7 +23,7 @@ This of course is the core of it all. It is an efi module that invokes the secur
 ## 2. tcblaunch.exe 
 We need to copy this file from the Windows11 on ARM partition. 
 ## 3. [UEFI Shell](https://github.com/pbatard/UEFI-Shell)
-I have extracted `bootaa64.efi` from the ISO, renamed it to `shellaa64.efi`, copied it into the `/EFI/BOOT` directory where grub has put its boot loader. I also have wired up a menu entry configuration to bring up the EFI shell. This file goes to /etc/grub.d, needs owner root and must be executable.
+I have extracted `bootaa64.efi` from the ISO, renamed it to `shellaa64.efi`, copied it into the `/EFI/BOOT` directory where grub has put its boot loader. I also have wired up a menu entry configuration to bring up the EFI shell. This file goes to /etc/grub.d, needs owner root and must be executable. You need to edit the set-root ID to the UUID of your ESP, though. You obtain it with `lsblk -f`.
 [40_custom](https://github.com/jglathe/linux_ms_dev_kit/files/14542565/40_custom.txt)
 ## 4. Linux kernel 6.8. 
 With arm-smmuv3 active it won't work on earlier versions, since you need two IOMMU drivers active, arm-smmuv3 and arm-smmu. The [jg/blackrock-v6.8.y](https://github.com/jglathe/linux_ms_dev_kit/tree/jg/blackrock-v6.8.y) will do nicely with the WDK, it is based on [@jhovold's branch](https://github.com/jhovold/linux/tree/wip/sc8280xp-v6.8). Choose a config that fits you, and verify KVM support is enabled.
