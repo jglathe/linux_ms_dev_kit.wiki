@@ -26,7 +26,7 @@ We need to copy this file from the Windows11 on ARM partition.
 I have extracted `bootaa64.efi` from the ISO, renamed it to `shellaa64.efi`, copied it into the `/EFI/BOOT` directory where grub has put its boot loader. I also have wired up a menu entry configuration to bring up the EFI shell. This file goes to /etc/grub.d, needs owner root and must be executable.
 [40_custom](https://github.com/jglathe/linux_ms_dev_kit/files/14542565/40_custom.txt)
 ## 4. Linux kernel 6.8. 
-With arm-smmuv3 active it won't work on earlier versions, since you need two IOMMU drivers active, arm-smmuv3 and arm-smmu. The [jg/blackrock-v6.8-rc6](https://github.com/jglathe/linux_ms_dev_kit/tree/jg/blackrock-v6.8.0-rc6) will do nicely with the WDK, it is based on [@jhovold's branch](https://github.com/jhovold/linux/tree/wip/sc8280xp-v6.8-rc6). Choose a config that fits you, and add the KVM support.
+With arm-smmuv3 active it won't work on earlier versions, since you need two IOMMU drivers active, arm-smmuv3 and arm-smmu. The [jg/blackrock-v6.8.y](https://github.com/jglathe/linux_ms_dev_kit/tree/jg/blackrock-v6.8.y) will do nicely with the WDK, it is based on [@jhovold's branch](https://github.com/jhovold/linux/tree/wip/sc8280xp-v6.8). Choose a config that fits you, and verify KVM support is enabled.
 
 # Setup
 
@@ -67,5 +67,5 @@ As it is always with this newfangled stuff, not everything works. Things known n
 
 On a WDK these limitations are tolerable since it runs on main power anyway. And you have working thermal management with an EC-controled fan. That makes it viable as a VM server in this state. On the X13s you won't have battery charging.
 
-# Alternative setup
-You can omit `dtbhack` if the provided dtb already is for the EL2 configuration - no ZAP shader, arm-smmuv3 enabled. This is how I tested most of the time. In this case it is good to have the `devicetree=` statement in the grub menu entry. You need to use a branch like [jg/el2-iommu-v6.8](https://github.com/jglathe/linux_ms_dev_kit/tree/jg/el2-iommu-v6.8) in this case.
+# Alternative setup - dedicated DTB adapted for EL2
+You can omit `dtbhack` if the provided dtb already is for the EL2 configuration - no ZAP shader, arm-smmuv3 enabled. This is how I tested most of the time. In this case it is good to have the `devicetree=` statement in the grub menu entry. You need to use a dedicated EL2 branch like [jg/el2-blackrock-v6.8.y](https://github.com/jglathe/linux_ms_dev_kit/tree/jg/el2-blackrock-v6.8.y) in this case.
