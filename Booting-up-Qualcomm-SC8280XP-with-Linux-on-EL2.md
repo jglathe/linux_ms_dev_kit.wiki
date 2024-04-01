@@ -5,7 +5,7 @@ Running Linux on EL2 gives you /dev/kvm support which is **great**. The SC8280XP
 
 # My setup
 
-I boot Linux from an external SSD behind a USB3.0 hub on the WDK. UEFI is set to boot from USB first, Secure Boot is off, the internal Windows SSD is de-bitlockered. Otherwise it's unchanged. On the external SSD is Ubuntu 23.10 desktop image with grub, available [here](https://drive.google.com/file/d/1YGm05vwCGzO_tkxFg_ZSgHY6sMxD-Zml/view?usp=sharing). This is no requirement, but it's the reference frame for the documentation:
+I boot Linux from an external SSD behind a USB3.0 hub on the WDK. UEFI is set to boot from USB first, Secure Boot is off, the internal Windows SSD is de-bitlockered. Otherwise it's unchanged. On the external SSD is Ubuntu 23.10 desktop image with grub, available [here](https://drive.google.com/file/d/1hVvJandhVtUFCYQMnqhe94GIVA2V9mO_/view?usp=sharing). This is no requirement, but it's the reference frame for the documentation:
 * boot from USB
 * grub as boot loader
 * Ubuntu 23.10 (but this shouldn't matter)
