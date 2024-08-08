@@ -65,7 +65,7 @@ As it is always with this newfangled stuff, not everything works. Things known n
 * DP Altmode - needs pmic glink (remoteproc0) for some switchery
 * all the other stuff that's not supported yet for the platform.
 
-On a WDK these limitations are tolerable since it runs on main power anyway. And you have working thermal management with an EC-controled fan. That makes it viable as a VM server in this state. On the X13s you won't have battery charging.
+On a WDK these limitations are tolerable since it runs on main power anyway. And you have working thermal management with an EC-controlled fan. That makes it viable as a VM server in this state. On the X13s you won't have battery charging.
 
 # Alternative setup - dedicated DTB adapted for EL2
 You can omit `dtbhack` if the provided dtb already is for the EL2 configuration - no ZAP shader, arm-smmuv3 enabled. This is how I tested most of the time. In this case it is good to have the `devicetree=` statement in the grub menu entry. You need to use a dedicated EL2 branch like [jg/el2-blackrock-v6.8.y](https://github.com/jglathe/linux_ms_dev_kit/tree/jg/el2-blackrock-v6.8.y) in this case.
