@@ -19,7 +19,7 @@ For testing purposes, I have a VM running (lxc-VM). This runs when everything we
 # What you need
 
 ## 1. [slbounce](https://github.com/TravMurav/slbounce)
-This of course is the core of it all. It is an efi module that invokes the secure launch mechanism with the only known and available file to secure launch, tcblauch.exe. It ends up running on el2. We need the newest version of slbounce, I would recommend to clone and build the repo. It also contains the dtbo files needed for changing the "normal" dtb to one that has no zap shader (needs hyp to load) and has the arm-smmuv3 activated and iommu-maps for the PCIe root ports. This enables us to use a plain vanilla device dtb for booting to EL2.
+This of course is the core of it all. It is an efi module that invokes the secure launch mechanism with the only known and available file to secure launch, tcblaunch.exe. It ends up running on el2. We need the newest version of slbounce, I would recommend to clone and build the repo. It also contains the dtbo files needed for changing the "normal" dtb to one that has no zap shader (needs hyp to load) and has the arm-smmuv3 activated and iommu-maps for the PCIe root ports. This enables us to use a plain vanilla device dtb for booting to EL2.
 ## 2. tcblaunch.exe 
 We need to copy this file from the Windows11 on ARM partition. 
 ## 3. [UEFI Shell](https://github.com/pbatard/UEFI-Shell)
