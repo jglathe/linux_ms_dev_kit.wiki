@@ -1,5 +1,5 @@
 # This is an experimental platform, or maybe not.
-This boot image downloadable [here](https://drive.google.com/file/d/1tz1zvAgL3jFf3FPoeMKN6K-3niwgVB39/view?usp=sharing) is to boot and work on Snapdragon SC8280XP and X1E80100 based hardware. It boots quite reliably from USB-A (if the device has it) and USB-C connected drives. Its aim is to get booted to userspace with GUI and a basic setup for the user. From there, further modifications are usually necessary to enable more features. But first you need to get up to userspace.
+This boot image downloadable [here](https://drive.google.com/file/d/1Q4KMqVavRKRLBqTd-LXD2XvYbN-8KO-h/view?usp=drive_link), [folder](https://drive.google.com/drive/folders/1sc_CpqOMTJNljfvRyLG-xdwB0yduje_O?usp=drive_link) is to boot and work on Snapdragon SC8280XP and X1E80100 based hardware. It boots quite reliably from USB-A (if the device has it) and USB-C connected drives. Its aim is to get booted to userspace with GUI and a basic setup for the user. From there, further modifications are usually necessary to enable more features. But first you need to get up to userspace.
 
 ## Specifications
 * Raw Disk image, can be written to a 16GB or larger USB stick, or SSD. 
