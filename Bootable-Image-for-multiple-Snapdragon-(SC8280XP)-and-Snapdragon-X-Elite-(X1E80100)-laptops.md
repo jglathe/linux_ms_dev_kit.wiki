@@ -9,7 +9,7 @@ This boot image downloadable [here, V5](https://drive.google.com/file/d/1QjI3Qyy
 * Brings up Bluetooth and WLAN with a "fixed" MAC address via [bootmac](https://gitlab.com/postmarketOS/bootmac)
 * Has GPU basic firmware for A690 (a660) and Adreno X1 (gen70500) in the initramfs
 * Should boot up without additional firmware
-* Uses flash-kernel to maintain kernel updates. Add your own entry to it `in/etc/flash-kernel/db`.
+* Uses flash-kernel to maintain kernel updates. Add your own entry to it in `/etc/flash-kernel/db` for a new device.
 * Contains firmware for ath11k and ath12k, with extended board file for the Windows Dev Kit 2023
 * Kernel from this very repository, currently branch [jg/ubuntu-x1e80100](https://github.com/jglathe/linux_ms_dev_kit/tree/jg/ubuntu-x1e80100-v6.11rc) with config devkit_defconfig, also imported into debian.master/annotations to get the same config when using Ubuntu build system
 * Intentionally does not contain firmware files that need to be fetched from Windows. But there are tools for this already installed, and can be used as template.
