@@ -19,8 +19,9 @@ This boot image downloadable [here, V5](https://drive.google.com/file/d/1QjI3Qyy
 * Lenovo Thinkpad X13s (SC8280XP)
 * Lenovo Yoga Slim 7X (X1E80100)
 * ASUS Vivobook S15 (X1E80100)
+* Soon :tm: HP OmniBook X Laptop 14
 
-All variants are either tested by me or confirmed to boot by @tsinworks (Vivobook S15), and and pundir (Lenovo Yoga 7X).
+All variants are either tested by me or confirmed to boot by @tsinworks (Vivobook S15), and Jos Dehaes and pundir (Lenovo Yoga 7X).
 
 ## Inner workings
 The image is intended to be modified. It boots with grub-efi-aarch64, and loads an initramfs which contains a modules list (required to boot properly) and firmwares that should be available before rootfs is mounted. In my experience, this is the tricky part that makes it boot with USB(-C), and reliably. The fun part is that the properties of the adsp and cdsp coprocessors can make it even more difficult to boot when the firmware is available. For adsp, it needs to be loaded before rootfs is mounted, especially when booted from USB-C. Booting of the firmware appear to interrupt VBUS of USB-C shortly, which can render the boot device inaccessible.
