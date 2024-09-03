@@ -1,4 +1,4 @@
-# Tho goal
+# The goal
 This short writeup should help bring up a Windows Dev Kit 2023 aka Project Volterra aka Blackrock, or other SC8280XP-based devices on EL2. It contains the paths I tried out, there may be others. 
 
 Running Linux on EL2 gives you /dev/kvm support which is **great**. The SC8280XP is higher performance and contains an arm-smmuv3 which is quite powerful. Linux needs to take control of it, though, to get PCIe devices working. When Linux is booted on EL1, Qualcomm's HYP firmware has control over this device, and its not accessible for Linux. That was a main hurdle to get PCIe operational again on EL2.
