@@ -1,5 +1,5 @@
 # This is an experimental platform, or maybe not.
-This boot image downloadable [here, V5](https://drive.google.com/file/d/1QjI3Qyy_P-A2GtSi09H77clDB5JHDmeY/view?usp=drive_link), [folder](https://drive.google.com/drive/folders/1sc_CpqOMTJNljfvRyLG-xdwB0yduje_O?usp=drive_link) is to boot and work on Snapdragon SC8280XP and X1E80100 based hardware. It boots quite reliably from USB-A (if the device has it) and USB-C connected drives. Its aim is to get booted to userspace with GUI and a basic setup for the user. From there, further modifications are usually necessary to enable more features. But first you need to get up to userspace.
+This boot image downloadable [here, V7](https://drive.google.com/file/d/1Db_uowPtBtWgnfaoNlLBckjN7vzdKHMf/view?usp=sharing), [folder](https://drive.google.com/drive/folders/1sc_CpqOMTJNljfvRyLG-xdwB0yduje_O?usp=drive_link) is to boot and work on Snapdragon SC8280XP and X1E80100 based hardware. It boots quite reliably from USB-A (if the device has it) and USB-C connected drives. Its aim is to get booted to userspace with GUI and a basic setup for the user. From there, further modifications are usually necessary to enable more features. But first you need to get up to userspace.
 
 ## Specifications
 * Raw Disk image, can be written to a 16GB or larger USB stick, or SSD. 
@@ -19,7 +19,8 @@ This boot image downloadable [here, V5](https://drive.google.com/file/d/1QjI3Qyy
 * Lenovo Thinkpad X13s (SC8280XP)
 * Lenovo Yoga Slim 7X (X1E80100)
 * ASUS Vivobook S15 (X1E80100)
-* Soon :tm: HP OmniBook X Laptop 14
+* HP OmniBook X Laptop 14 (X1E80100)
+* Lenovo T14s G6 (X1E80100)
 
 All variants are either tested by me or confirmed to boot by @tsinworks (Vivobook S15), and Jos Dehaes and pundir (Lenovo Yoga 7X).
 
