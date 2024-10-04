@@ -1,0 +1,2 @@
+# What this is about 
+The WCN6855 chipset from Qualcomm is supported on linux with the btqca driver, so you usually get it to run. linux-firmware ships with corresponding firmware. The firmware works, but the available range (and some features regarding audio quality) are varying. With a wide margin. This is due to specific firmware (and probably calibration data) by board revision and SoC type. 
