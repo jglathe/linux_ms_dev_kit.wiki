@@ -16,3 +16,47 @@ On HP Omnibook X14 it's this:
 
 ![image](https://github.com/user-attachments/assets/d9282da7-9a84-4111-ad11-2b0816394c99)
 
+This is the whole Windows driver package. A look into the provided .inf file might be useful to confirm its really a Bluetooth driver, like `"Qualcomm(R) Bluetooth UART Transport Driver"`. From this we need only the hpnv* files, all of them. They should be copied to a firmware path on the linux root partition.
+
+Assuming you're with your terminal in the path where the hpnv* files are, its these commands:
+
+```
+sudo mkdir -p /lib/firmware/updates/qca
+sudo cp hpnv* /lib/firmware/updates/qca/
+```
+
+After copying the files over it should look like this:
+
+![image](https://github.com/user-attachments/assets/c1f331db-6b8c-4c3f-b493-875dcc558038)
+
+### Why this target path? 
+
+Linux tries to load firmware from different locations, in a certain order. An example from dmesg:
+
+```
+bluetooth hci0: loading /lib/firmware/updates/6.12.0-061200rc1-x1e-generic/qca/hpbtfw21.tlv failed for no such file or directory.
+bluetooth hci0: loading /lib/firmware/updates/qca/hpbtfw21.tlv failed for no such file or directory.
+bluetooth hci0: loading /lib/firmware/6.12.0-061200rc1-x1e-generic/qca/hpbtfw21.tlv failed for no such file or directory.
+bluetooth hci0: loading /lib/firmware/qca/hpbtfw21.tlv failed for no such file or directory.
+bluetooth hci0: loading /lib/firmware/updates/6.12.0-061200rc1-x1e-generic/qca/hpbtfw21.tlv.zst failed for no such file or directory.
+bluetooth hci0: loading /lib/firmware/updates/qca/hpbtfw21.tlv.zst failed for no such file or directory.
+bluetooth hci0: loading /lib/firmware/6.12.0-061200rc1-x1e-generic/qca/hpbtfw21.tlv.zst failed for no such file or directory.
+bluetooth hci0: Loading firmware from /lib/firmware/qca/hpbtfw21.tlv.zst
+firmware_class: fw_set_page_data: fw-qca/hpbtfw21.tlv fw_priv=00000000268bbbd0 data=00000000478df420 size=154420
+firmware_class: __free_fw_priv: fw-qca/hpbtfw21.tlv fw_priv=00000000268bbbd0 data=00000000478df420 size=154420
+firmware_class: __allocate_fw_priv: fw-rtl_nic/rtl8153b-2.fw fw_priv=00000000ac3685ed
+```
+
+The order is: 
+
+```
+1. firmware/updates/kernel-specific/
+2. firmware/updates/
+3. firmware/kernel-specific/
+4. firmware/
+```
+
+and then again with compressed files. `linux-firmware` is installed in firmware/, and will be scanned last. If we decide to use firmware/updates, we ensure that our files come first in the search order, and will not be overwritten by updates to `linux-firmware`.
+
+## Check if the specific firmware is loaded
+
