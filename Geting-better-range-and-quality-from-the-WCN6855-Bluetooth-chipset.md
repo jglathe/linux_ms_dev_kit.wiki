@@ -42,9 +42,6 @@ bluetooth hci0: loading /lib/firmware/updates/6.12.0-061200rc1-x1e-generic/qca/h
 bluetooth hci0: loading /lib/firmware/updates/qca/hpbtfw21.tlv.zst failed for no such file or directory.
 bluetooth hci0: loading /lib/firmware/6.12.0-061200rc1-x1e-generic/qca/hpbtfw21.tlv.zst failed for no such file or directory.
 bluetooth hci0: Loading firmware from /lib/firmware/qca/hpbtfw21.tlv.zst
-firmware_class: fw_set_page_data: fw-qca/hpbtfw21.tlv fw_priv=00000000268bbbd0 data=00000000478df420 size=154420
-firmware_class: __free_fw_priv: fw-qca/hpbtfw21.tlv fw_priv=00000000268bbbd0 data=00000000478df420 size=154420
-firmware_class: __allocate_fw_priv: fw-rtl_nic/rtl8153b-2.fw fw_priv=00000000ac3685ed
 ```
 
 The order is: 
