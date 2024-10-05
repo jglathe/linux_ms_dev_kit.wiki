@@ -14,3 +14,5 @@ On Windows Dev Kit 2023 it's this:
 
 On HP Omnibook X14 it's this:
 
+![image](https://github.com/user-attachments/assets/d9282da7-9a84-4111-ad11-2b0816394c99)
+
