@@ -57,3 +57,23 @@ and then again with compressed files. `linux-firmware` is installed in firmware/
 
 ## Check if the specific firmware is loaded
 
+After copying the firmware files and rebooting, we can check if the appropriate firmware was loaded:
+
+```
+jglathe@volterra:~$ sudo dmesg|grep Bluetooth
+...
+[    9.329392] Bluetooth: hci0: setting up wcn6855
+[    9.447444] Bluetooth: hci0: QCA Product ID   :0x00000013
+[    9.447452] Bluetooth: hci0: QCA SOC Version  :0x400c1211
+[    9.447454] Bluetooth: hci0: QCA ROM Version  :0x00000201
+[    9.447456] Bluetooth: hci0: QCA Patch Version:0x000038e6
+[    9.455221] Bluetooth: hci0: QCA controller version 0x12110201
+[    9.455230] Bluetooth: hci0: QCA Downloading qca/hpbtfw21.tlv
+[   10.099353] Bluetooth: hci0: QCA Downloading qca/hpnv21g.bin
+[   10.259683] Bluetooth: hci0: QCA setup on UART is completed
+...
+```
+The mask for the "g" suffix in the name is 0x1200 which is the case here. The board ID on this machine is actually 0 (not shown), but that's why the default `hpnv21g.bin` is loaded.
+
+# Upstreaming considerations
+The patch has been sent to the kernel mailing list as PATCH RFC. Let's see what happens, since it is using firmware that is not in `linux-firmware`. The patch is also present [in this repository](https://github.com/jglathe/linux_ms_dev_kit/commit/6fb5952d9d19f3c56a18278db4abff28dc10ae9e) and will be in builds since 6.12-rc1.
