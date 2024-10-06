@@ -1,3 +1,3 @@
-# [Setting up a Windows Dev Kit 2023 with Linux](https://github.com/jglathe/linux_ms_dev_kit/wiki/Setting-up-a-Windows-Dev-Kit-2023-with-Linux)
 # [Booting up Qualcomm SC8280XP with Linux on EL2](https://github.com/jglathe/linux_ms_dev_kit/wiki/Booting-up-Qualcomm-SC8280XP-with-Linux-on-EL2)
 # [Bootable Image for multiple Snapdragon (SC8280XP) and Snapdragon X Elite (X1E80100) laptops](https://github.com/jglathe/linux_ms_dev_kit/wiki/Bootable-Image-for-multiple-Snapdragon-(SC8280XP)-and-Snapdragon-X-Elite-(X1E80100)-laptops)
+# [Getting better range and quality from the WCN6855 Bluetooth chipset](https://github.com/jglathe/linux_ms_dev_kit/wiki/Getting-better-range-and-quality-from-the-WCN6855-Bluetooth-chipset)
