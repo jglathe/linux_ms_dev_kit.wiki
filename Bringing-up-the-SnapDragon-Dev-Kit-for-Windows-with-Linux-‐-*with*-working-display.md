@@ -3,7 +3,7 @@ It finally happened, we have good-enough DP Altmode support to bring up the Snap
 ## Things you need
 
 * An USB-A USB stick or SSD, or a micro-sdxc UHS-II (V60 or V90) card. We can boot from USB-A or the sd card slot behind that odd plastic lid. We need SDHC or USB-A to boot. USB-C won't work.
-. The [bootable image](https://drive.google.com/file/d/1hvZWnVga-xgn7NuNr_Lgg_ORf-W0iVMd/view?usp=drive_link). Write it to the stick/card with the Disks tool or with Rufus.
+* The [bootable image](https://drive.google.com/file/d/1hvZWnVga-xgn7NuNr_Lgg_ORf-W0iVMd/view?usp=drive_link). Write it to the stick/card with the Disks tool or with Rufus.
 
 ## Precautions you should take
 
