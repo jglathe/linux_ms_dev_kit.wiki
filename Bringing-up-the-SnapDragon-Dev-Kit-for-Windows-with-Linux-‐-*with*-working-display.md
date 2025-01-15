@@ -25,12 +25,12 @@ This is unfortunately required to fetch the needed firmwares from the Windows in
 
 ## Why not USB-C as boot/root device
 
-For DP Altmode to work, we need the ADSP firmware to be loaded and the ADSP remote processor booted up. Onfortunately, when this happens, there is an interruption in the VBUS line for the USB-C buses, (potentially) rendering the root device inoperable and the system stuck. All previously known measures to put the loading of ADSP before mounting rootfs are ineffective on the Dev Kit, the thing is just too fast. :grin:
-To avoid this issue it is boot from USB-A  or sdxc card. Fortunately, the current device tree supports both nough to do this.
+For DP Altmode to work, we need the ADSP firmware to be loaded and the ADSP remote processor booted up. Unfortunately, when this happens, there is an interruption in the VBUS line for the USB-C buses, (potentially) rendering the root device inoperable and the system stuck. All previously known measures to put the loading of ADSP before mounting rootfs are ineffective on the Dev Kit, the thing is just too fast. :grin:
+To avoid this issue it is boot from USB-A or sdxc card. Fortunately, the current device tree supports both now to do this.
 
 ## Post-installation tasks
 
-The actual image of Ubuntu 24.10 was from the preinstalled desktop image for Raspberry Pi, modified to bootstrap with the Dev Kit. It is missing a bit of snap packages that we need for x1e-operation. Unfortunately I can't install them in a chrooted environment, so this needs to wait until after installation. Please do the following in bash:
+The actual image of Ubuntu 24.10 was from the [preinstalled desktop image for Raspberry Pi](https://ubuntu.com/download/raspberry-pi/thank-you?version=24.10&architecture=desktop-arm64+raspi), modified to bootstrap with the Dev Kit. It is missing a bit of snap packages that we need for x1e-operation. Unfortunately I can't install them in a chrooted environment, so this needs to wait until after installation. Please do the following in bash:
 
 ```
 sudo snap refresh
