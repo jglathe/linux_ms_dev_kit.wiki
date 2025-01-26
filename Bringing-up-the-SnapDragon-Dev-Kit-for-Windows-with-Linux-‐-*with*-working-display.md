@@ -33,8 +33,8 @@ To avoid this issue it is boot from USB-A or sdxc card. Fortunately, the current
 The actual image of Ubuntu 24.10 was from the [preinstalled desktop image for Raspberry Pi](https://ubuntu.com/download/raspberry-pi/thank-you?version=24.10&architecture=desktop-arm64+raspi), modified to bootstrap with the Dev Kit. It is missing a bit of snap packages that we need for x1e-operation. Unfortunately I can't install them in a chrooted environment, so this needs to wait until after installation. Please do the following in bash:
 
 ```
-sudo snap refresh
 sudo snap install mesa-2404 --channel beta/kisak
+sudo snap refresh
 ```
 Afterwards, the App Center in the Unity desktop should work, too. If it doesn't please do additionally:
 ```
