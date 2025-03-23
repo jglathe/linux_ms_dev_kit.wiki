@@ -1,4 +1,6 @@
-Having a laptop with Linux is way more fun with working audio. Can confirm. After a lot of hesitation I finally managed to enable audio via internal speakers on the HP Omnibook X14. which is nice :notes:
+Having a laptop with Linux is way more fun with working audio. Can confirm. After a lot of hesitation I finally managed to enable audio via internal speakers on the HP Omnibook X14. which is nice :notes: I used the setup from the Thinkpad X14s and referenced it where it seems to make sense. 
+
+# Caution, destroying your hardware is a real possible outcome
 
 # Components required
 - new-ish Linux kernel, anything from 6.13 on should do. I did my bringup with 6.14-rc7
@@ -7,4 +9,31 @@ Having a laptop with Linux is way more fun with working audio. Can confirm. Afte
 - some setup symlinks
 The files required are not yet upstream, I hope they will eventually be there.
 
-## Obtaining and setup of the topology file
+## Setup of the topology file
+The topology file must be built with cmake. Fortunately it is quite easy, [as documented by @joske](https://gist.github.com/joske/45386018b6b5cc04d0390dc96ce402af).
+
+```
+git clone https://github.com/jglathe/audioreach-topology.git
+cd audioreach-topology
+git checkout jg/hp-omnibook-x14
+cmake .
+cmake --build .
+```
+This should do without errors. The resulting `.tplg.bin` file should be copied over to the right location in the firmware directory.
+
+`sudo cp qcom/x1e80100/hp/omnibook-x14/X1E80100-HP-OMNIBOOK-X14-tplg.bin /lib/firmware/updates/qcom/x1e80100/`
+
+There is another possible setup where you place the `.tplg.bin` file into the firmware directory where all other device-specific firmware is located, and creating a symlink.
+
+## Setup of the alsa ucm files
+The alsa ucm setup is also based on the Thinkpad T14s setup, only the detection of the device has been added. It doesn't need to be built, though. Only copied over.
+```
+git clone https://github.com/jglathe/alsa-ucm-conf.git
+git checkout jg/hp-omnibook-x14
+sudo cp ucm2/Qualcomm/x1e80100/* /Qualcomm/x1e80100/
+cd /usr/share/alsa/ucm2/conf.d/x1e80100/
+sudo ln -s ../../Qualcomm/x1e80100/x1e80100.conf x1e80100.conf
+```
+
+
+After these steps, a reboot should give you sound. 
