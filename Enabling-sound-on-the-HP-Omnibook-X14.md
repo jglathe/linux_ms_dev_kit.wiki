@@ -36,6 +36,6 @@ cd /usr/share/alsa/ucm2/conf.d/x1e80100/
 sudo ln -s ../../Qualcomm/x1e80100/x1e80100.conf x1e80100.conf
 ```
 
-#Wrap-up
+# Wrap-up
 
 After these steps, a reboot should give you sound. 
