@@ -1,6 +1,7 @@
 Having a laptop with Linux is way more fun with working audio. Can confirm. After a lot of hesitation I finally managed to enable audio via internal speakers on the HP Omnibook X14. which is nice :notes: I used the setup from the Thinkpad X14s and referenced it where it seems to make sense. 
 
 # Caution, destroying your hardware is a real possible outcome
+The WSA8884 amplifiers have some SOA config which is missing on Linux, so it is possible to fry your built-in speakers. Beware.
 
 # Components required
 - new-ish Linux kernel, anything from 6.13 on should do. I did my bringup with 6.14-rc7
@@ -35,5 +36,6 @@ cd /usr/share/alsa/ucm2/conf.d/x1e80100/
 sudo ln -s ../../Qualcomm/x1e80100/x1e80100.conf x1e80100.conf
 ```
 
+#Wrap-up
 
 After these steps, a reboot should give you sound. 
