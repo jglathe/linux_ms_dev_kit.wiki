@@ -1,5 +1,6 @@
+# [Enabling sound on the HP Omnibook X14](https://github.com/jglathe/linux_ms_dev_kit/wiki/Enabling-sound-on-the-HP-Omnibook-X14)
 # [Booting up Qualcomm SC8280XP with Linux on EL2](https://github.com/jglathe/linux_ms_dev_kit/wiki/Booting-up-Qualcomm-SC8280XP-with-Linux-on-EL2)
 # [Bootable Image for multiple Snapdragon (SC8280XP) and Snapdragon X Elite (X1E80100) laptops](https://github.com/jglathe/linux_ms_dev_kit/wiki/Bootable-Image-for-multiple-Snapdragon-(SC8280XP)-and-Snapdragon-X-Elite-(X1E80100)-laptops)
-# [Getting better range and quality from the WCN6855 Bluetooth chipset](https://github.com/jglathe/linux_ms_dev_kit/wiki/Getting-better-range-and-quality-from-the-WCN6855-Bluetooth-chipset)
+## [Getting better range and quality from the WCN6855 Bluetooth chipset](https://github.com/jglathe/linux_ms_dev_kit/wiki/Getting-better-range-and-quality-from-the-WCN6855-Bluetooth-chipset)
 # [Bringing up the SnapDragon Dev Kit for Windows with Linux ‐ *with* working display](https://github.com/jglathe/linux_ms_dev_kit/wiki/Bringing-up-the-SnapDragon-Dev-Kit-for-Windows-with-Linux-%E2%80%90-*with*-working-display)
-# [Bringing up the SnapDragon Dev Kit for Windows with Linux ‐ without working display](https://github.com/jglathe/linux_ms_dev_kit/wiki/Bringing-up-the-SnapDragon-Dev-Kit-for-Windows-with-Linux-%E2%80%90-without-working-display)
+## [Bringing up the SnapDragon Dev Kit for Windows with Linux ‐ without working display](https://github.com/jglathe/linux_ms_dev_kit/wiki/Bringing-up-the-SnapDragon-Dev-Kit-for-Windows-with-Linux-%E2%80%90-without-working-display)
