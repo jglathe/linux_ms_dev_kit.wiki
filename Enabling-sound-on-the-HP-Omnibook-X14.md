@@ -1,7 +1,7 @@
 Having a laptop with Linux is way more fun with working audio. Can confirm. After a lot of hesitation I finally managed to enable audio via internal speakers on the HP Omnibook X14. which is nice :notes: I used the setup from the Thinkpad X14s and referenced it where it seems to make sense. 
 
 # Caution, destroying your hardware is a real possible outcome
-The WSA8884 amplifiers have some SOA config which is missing on Linux, so it is possible to fry your built-in speakers. Beware.
+The WSA8884 amplifiers have some SOA config which is missing on Linux, so it is possible to fry your built-in speakers. Beware. Therefore, on Ubuntu Concept X1E kernels, you additionally need to set `snd_soc_x1e80100.i_accept_the_danger` as boot parameter in the kernel command line.
 
 # Components required
 - new-ish Linux kernel, anything from 6.13 on should do. I did my bringup with 6.14-rc7
@@ -31,11 +31,22 @@ The alsa ucm setup is also based on the Thinkpad T14s setup, only the detection 
 ```
 git clone https://github.com/jglathe/alsa-ucm-conf.git
 git checkout jg/hp-omnibook-x14
-sudo cp ucm2/Qualcomm/x1e80100/* /Qualcomm/x1e80100/
+sudo cp ucm2/Qualcomm/x1e80100/* /usr/share/alsa/ucm2/Qualcomm/x1e80100/
 cd /usr/share/alsa/ucm2/conf.d/x1e80100/
 sudo ln -s ../../Qualcomm/x1e80100/x1e80100.conf x1e80100.conf
+```
+## Volume safety measures 
+As described by @joske the gain(?) on the speaker volume is way too high (default is 84). After some experimenting I settled for the value of 5, too. I put this [into a separate commit](https://github.com/jglathe/alsa-ucm-conf/tree/jg/wsa8884-pa). You should copy this over to the qcom-lpass directory.
+```
+<still in alsa-ucm-conf repository>
+git checkout jg/wsa8884-pa
+sudo cp ucm2/codecs/qcom-lpass/wsa-macro/init.conf /usr/share/alsa/ucm2/codecs/qcom-lpass/wsa-macro/
 ```
 
 # Wrap-up
 
-After these steps, a reboot should give you sound. 
+After these steps, a reboot should give you sound.
+
+# Known issues
+
+I noticed dropouts / metallic sound after a while, issues seem to center around firefox.
