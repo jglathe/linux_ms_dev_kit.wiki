@@ -1,4 +1,4 @@
-Having a laptop with Linux is way more fun with working audio. Can confirm. After a lot of hesitation I finally managed to enable audio via internal speakers on the HP Omnibook X14. which is nice :notes: I used the setup from the Thinkpad X14s and referenced it where it seems to make sense. 
+Having a laptop with Linux is way more fun with working audio. Can confirm. After a lot of hesitation I finally managed to enable audio via internal speakers on the HP Omnibook X14. which is nice :notes: I used the setup from the Thinkpad T14s and referenced it where it seems to make sense. 
 
 # Caution, destroying your hardware is a real possible outcome
 The WSA8884 amplifiers have some SOA config which is missing on Linux, so it is possible to fry your built-in speakers. Beware. Therefore, on Ubuntu Concept X1E kernels, you additionally need to set `snd_soc_x1e80100.i_accept_the_danger` as boot parameter in the kernel command line.
@@ -27,7 +27,7 @@ This should do without errors. The resulting `.tplg.bin` file should be copied o
 There is another possible setup where you place the `.tplg.bin` file into the firmware directory where all other device-specific firmware is located, and creating a symlink.
 
 ## Setup of the alsa ucm files
-The alsa ucm setup is also based on the Thinkpad T14s setup, only the detection of the device has been added. It doesn't need to be built, though. Only copied over.
+The alsa ucm setup is also based on the Thinkpad T14s setup, only the detection of the device has been added. It doesn't need to be built, though. Only copied over. Since it can be that your version of alsa-ucm-conf is older, I recommend installing the newest one first. We need the `Qualcomm/x1e80100/` and the `codecs/wsa884x/` paths populated. Version `1.2.12` seems to have it.
 ```
 git clone https://github.com/jglathe/alsa-ucm-conf.git
 git checkout jg/hp-omnibook-x14
