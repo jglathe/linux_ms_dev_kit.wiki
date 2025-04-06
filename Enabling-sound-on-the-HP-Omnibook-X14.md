@@ -8,6 +8,7 @@ The WSA8884 amplifiers have some SOA config which is missing on Linux, so it is 
 - a topology file from the [audioreach repository](https://github.com/jglathe/audioreach-topology/tree/jg/hp-omnibook-x14)
 - updated [alsa ucm config files](https://github.com/jglathe/alsa-ucm-conf/tree/jg/hp-omnibook-x14)
 - some setup symlinks
+
 The files required are not yet upstream, I hope they will eventually be there.
 
 ## Setup of the topology file
