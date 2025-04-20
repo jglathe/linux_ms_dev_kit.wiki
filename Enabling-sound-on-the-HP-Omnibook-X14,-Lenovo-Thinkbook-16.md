@@ -1,4 +1,5 @@
 Having a laptop with Linux is way more fun with working audio. Can confirm. After a lot of hesitation I finally managed to enable audio via internal speakers on the HP Omnibook X14. which is nice :notes: I used the setup from the Thinkpad T14s and referenced it where it seems to make sense. 
+This kind of setup also works on other Snapdragon X 2-speaker designs. I have successfully replicated it on the Lenovo ThinkBook 16. It is worth taking a look at the PRs in audioreach-topology and alsa-ucm-conf.
 
 # Caution, destroying your hardware is a real possible outcome
 The WSA8884 amplifiers have some SOA config which is missing on Linux, so it is possible to fry your built-in speakers. Beware. Therefore, on Ubuntu Concept X1E kernels, you additionally need to set `snd_soc_x1e80100.i_accept_the_danger` as boot parameter in the kernel command line.
