@@ -3,6 +3,8 @@ Having a laptop with Linux is way more fun with working audio. Can confirm. Afte
 # Caution, destroying your hardware is a real possible outcome
 The WSA8884 amplifiers have some SOA config which is missing on Linux, so it is possible to fry your built-in speakers. Beware. Therefore, on Ubuntu Concept X1E kernels, you additionally need to set `snd_soc_x1e80100.i_accept_the_danger` as boot parameter in the kernel command line.
 
+As a cautionary tale, one fellow adventurer managed to kill some chip by playing around with alsamixer, resulting in a constant power drain. It needed repairs. **You have been warned.**
+
 # Components required
 - new-ish Linux kernel, anything from 6.13 on should do. I did my bringup with 6.14-rc7
 - a topology file from the [audioreach repository](https://github.com/jglathe/audioreach-topology/tree/jg/hp-omnibook-x14)
