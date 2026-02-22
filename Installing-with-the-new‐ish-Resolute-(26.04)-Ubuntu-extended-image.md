@@ -5,10 +5,43 @@ This works so well one is inclined to believe the "Installation was succesful" m
 The ISO boots with a kernel that is build with [stubble](https://github.com/ubuntu/stubble), a DTB loading kernel stub. It has a list of HWIDs and a list of DTBs built into the kernel image, and can detect the model it is booted on and select the appropriate DTB file from the ones linked-in. For unsupported and "special" models, it doesn't know what to do, and just boots with an empty DTB, which invariably fails. The extended ISO adds menu entries and DTB files for the models the kernel can/should support, but doesn't have a DTB or HWIDs for. For this, the grub.cfg is extended with menu entries, and the DTB files are copied into the root directory. The rest of the ISO is not touched, especially not the casper/squashfs part. This lets the ISO boot these extra DTBs and if all goes well, install the OS on the SSD. The general setup with stubble is for grub without additionally specifying the device tree. But for the additional DTBs this line in the grub boot entries is required, or it won't boot.  
 
 # How
+
+**Remember we just installed the OS on the SSD. An optimal moment to make the changes described here. If you say "screw it, I do it later", put at least the devicetree statement into your grub.cfg and copy over the required DTB file from the KERNEL_PKG partition on the ISO to `/boot/`. This way it at least will boot after rebooting, but its not maintenance-safe.**
+
 The way out of it is either installing a stubble-enabled kernel that knows the HWIDs and DTB to handle it, or to set up flash-kernel with explicit machine and desired DTB specification to automate the grub modification. The first case is true with [my kernel builds](https://drive.google.com/drive/folders/1Lps5o3FXroAJFDiKj18vutJbC1uld49s) and some models like Ideapad 5, Vivobook S15 x1p42100 variant, but definitely not for all (and it feels like its accelerating, which is actually a good thing). The second option can work for all models, btw, and also for EL2 setups.
+
+## Installing a new kernel
+
 
 ## Using flash-kernel
 flash-kernel needs to be set up after installing it with apt. The best way I found is to:
 - set up a local /etc/flash-kernel/db file (which is there but empty after installing it),
 - set up a local /etc/flash-kernel/machine file with the model designation from the DTB.
 
+For example, the local db file looks like this:
+
+```
+# To override fields include the Machine field and the fields you wish to
+# override.
+#
+# e.g. to override Boot-Device on the Dreamplug to sdb rather than sda
+#
+#Machine: Globalscale Technologies Dreamplug
+#Boot-Device: /dev/sdb1
+
+Machine: Lenovo ThinkPad T14s Gen 6 (OLED) EL2
+Kernel-Flavors: any
+DTB-Id: qcom/x1e78100-lenovo-thinkpad-t14s-oled-el2.dtb
+```
+For inspiration you can also take a look into `/usr/share/flash-kernel/db`. X1 models are usually not there, though.
+
+The `/etc/flash-kernel/machine` file looks like this:
+
+```
+Lenovo ThinkPad T14s Gen 6 (OLED) EL2
+```
+
+As you can see, the name needs not to be the same as in the DTS file (which you normally don't know unless you look into the repo), you can define your own name. With that in place, you can safely update the system or install newer kernels, the flash-kernel hooks will take care of adding the required devicetree line to the grub menu entries.
+After setting up, you should run:
+`sudo flash-kernel`
+This should add the devicetree statement to `/boot/grub/grub.cfg`. That's it.
