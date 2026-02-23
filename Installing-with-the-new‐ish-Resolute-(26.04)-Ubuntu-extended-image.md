@@ -10,7 +10,19 @@ The ISO boots with a kernel that is built with [stubble](https://github.com/ubun
 
 The way out of it is either installing a stubble-enabled kernel that knows the HWIDs and DTB to handle it, or to set up flash-kernel with explicit machine and desired DTB specification to automate the grub modification. The first case is true with [my kernel builds](https://drive.google.com/drive/folders/1Lps5o3FXroAJFDiKj18vutJbC1uld49s) and some models like Ideapad 5, Vivobook S15 x1p42100 variant, but definitely not for all (and it feels like its accelerating, which is actually a good thing). The second option can work for all models, btw, and also for EL2 setups.
 
+## Where is our newly installed system?
+
+Before rebooting, it is still mounted on `/target/`. We're making use of this.
+
+## Getting the DTB onto our new system
+
+This step is very important for all cases IMO, it ensures a better fallback option. We need the DTB if things go wrong, or we intend not to install a custom kernel.
+
+- mount the KERNEL_PKG partition from the image. Easiest by just klicking the KERNEL_PKG drive icon. It shows up on `/run/media/ubuntu/KERNEL_PKG` (or some guid of the ext4 filesystem). 
+- copy over the desired dtb in a shell: `sudo cp /run/media/ubuntu/KERNEL_PKG/<your dtb> /target/boot/`
+
 ## Installing a new kernel
+
 
 
 ## Using flash-kernel
