@@ -25,7 +25,23 @@ With that we're ready to install a custom kernel and / or set up flash-kernel fo
 
 ## Installing a new kernel
 
-To install a new kernel, we need to chroot into the new system (we're still running on the Live image). 
+To install a new kernel, we need to chroot into the new system (we're still running on the Live image). This is still mounted sort of ready-to-use on `/target/`. To make the install work, we need a few additional mounts:
+
+`for i in /dev /dev/pts /proc /sys /run; do sudo mount -B $i /target/$i; done`
+
+and chroot into `/target/`: `sudo chroot /target/`
+
+now change to the kernel in KERNEL_PKG or download the one you want to use:
+
+`cd /run/media/ubuntu/KERNEL_PKG/kernel/`
+
+This should contain (sort of) the newest kernel packages. Install all of them:
+
+`dpkg -i *.deb`
+
+We can use "install all" since there's nothing else in this directory. It has proven to be the most reliable way to do it this way.
+
+After install we're ready to reboot if the kernel supports the model you have via stubble. To make sure it works, you can also install flash-kernel.
 
 ## Using flash-kernel
 
