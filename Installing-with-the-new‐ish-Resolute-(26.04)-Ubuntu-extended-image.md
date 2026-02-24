@@ -21,11 +21,14 @@ This step is very important for all cases IMO, it ensures a better fallback opti
 - mount the KERNEL_PKG partition from the image. Easiest by just klicking the KERNEL_PKG drive icon. It shows up on `/run/media/ubuntu/KERNEL_PKG` (or some guid of the ext4 filesystem). 
 - copy over the desired dtb in a shell: `sudo cp /run/media/ubuntu/KERNEL_PKG/<your dtb> /target/boot/`
 
+With that we're ready to install a custom kernel and / or set up flash-kernel for better maintenance behaviour.
+
 ## Installing a new kernel
 
 
 
 ## Using flash-kernel
+
 flash-kernel needs to be set up after installing it with apt. The best way I found is to:
 - set up a local /etc/flash-kernel/db file (which is there but empty after installing it),
 - set up a local /etc/flash-kernel/machine file with the model designation from the DTB.
@@ -54,6 +57,4 @@ Lenovo ThinkPad T14s Gen 6 (OLED) EL2
 ```
 
 As you can see, the name needs not to be the same as in the DTS file (which you normally don't know unless you look into the repo), you can define your own name. With that in place, you can safely update the system or install newer kernels, the flash-kernel hooks will take care of adding the required devicetree line to the grub menu entries.
-After setting up, you should run:
-`sudo flash-kernel`
-This should add the devicetree statement to `/boot/grub/grub.cfg`. That's it.
+After setting up, you should run: `sudo flash-kernel`. This should add the devicetree statement to `/boot/grub/grub.cfg`. That's it.
