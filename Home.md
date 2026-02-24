@@ -1,3 +1,4 @@
+# [Installing with the new‐ish Resolute (26.04) Ubuntu extended image](https://github.com/jglathe/linux_ms_dev_kit/wiki/Installing-with-the-new%E2%80%90ish-Resolute-(26.04)-Ubuntu-extended-image)
 # [Enabling sound on the HP Omnibook X14 and others](https://github.com/jglathe/linux_ms_dev_kit/wiki/Enabling-sound-on-the-HP-Omnibook-X14,-Lenovo-Thinkbook-16)
 # [Booting up Qualcomm SC8280XP with Linux on EL2](https://github.com/jglathe/linux_ms_dev_kit/wiki/Booting-up-Qualcomm-SC8280XP-with-Linux-on-EL2)
 ## [Getting better range and quality from the WCN6855 Bluetooth chipset](https://github.com/jglathe/linux_ms_dev_kit/wiki/Getting-better-range-and-quality-from-the-WCN6855-Bluetooth-chipset)
