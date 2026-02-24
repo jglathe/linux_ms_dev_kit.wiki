@@ -25,7 +25,7 @@ With that we're ready to install a custom kernel and / or set up flash-kernel fo
 
 ## Installing a new kernel
 
-
+To install a new kernel, we need to chroot into the new system (we're still running on the Live image). 
 
 ## Using flash-kernel
 
