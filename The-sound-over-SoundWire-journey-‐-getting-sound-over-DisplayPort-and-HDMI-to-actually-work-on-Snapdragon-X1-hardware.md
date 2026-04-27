@@ -18,5 +18,6 @@ https://github.com/alsa-project/alsa-ucm-conf/pull/754
 
 ## adsp patches in the kernel
 
+## Device Tree patches for your model
 
  
