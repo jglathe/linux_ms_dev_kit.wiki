@@ -8,7 +8,11 @@ This page describes the components involved, quirks/mitigations and some how-to 
 
 # Components Required
 
+The solution to this issue is quite scattered, nothing is in one place. As far as I can tell, you need all components to make it work (like, at all). 
+
 ## Audioreach Topology File
+
+The topology file is the key to access the displayport endpoints. Based on the [work](https://github.com/linux-msm/audioreach-topology/pull/56) of @QTI-Quill I derived a version for the T14s audio setup which has 2 speakers, headphone, 2 DMICs and 3 displayport endpoints. Following the example I added the displayport sinks with independent MultiMedia streams and mixers. That setup can be handled by the adsp and reduces conflicts with the headphone/speaker path.
 
 https://github.com/linux-msm/audioreach-topology/pull/59
 
