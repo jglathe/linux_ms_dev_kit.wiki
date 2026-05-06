@@ -19,7 +19,11 @@ The solution to this issue is quite scattered, nothing is in one place. As far a
 
 The topology file is the key to access the displayport endpoints. Based on the [work](https://github.com/linux-msm/audioreach-topology/pull/56) of @QTI-Quill I derived a version for the T14s audio setup which has 2 speakers, headphone, 2 DMICs and 3 displayport endpoints. Following the example I added the displayport sinks with independent MultiMedia streams and mixers. That setup can be handled by the adsp and reduces conflicts with the headphone/speaker path.
 
-https://github.com/linux-msm/audioreach-topology/pull/59
+Meanwhile there are topologies for the [T14s](https://github.com/linux-msm/audioreach-topology/pull/59) and [Windows Dev Kit 2023 (SC8280XP)](https://github.com/linux-msm/audioreach-topology/pull/61) available.
+
+## Device Tree patches for your model
+
+To make use of the available topology, we need DisplayPort DAI definitions to connect the mdss_dp ports to the DISPLAY_PORT_RX devices in the topology. They need to be there, otherwise no sound via display. A curiosity I've seen is an Ubuntu 26.04 install on the Ideapad 5 2in1 which simply shows all available dp outputs as devices. Since the dt has no dp DAI links yet, the would never work - quite the letdown IMO.
 
 ## alsa-ucm-conf T14s-Hifi.conf
 
@@ -27,6 +31,5 @@ https://github.com/alsa-project/alsa-ucm-conf/pull/754
 
 ## adsp patches in the kernel
 
-## Device Tree patches for your model
 
  
