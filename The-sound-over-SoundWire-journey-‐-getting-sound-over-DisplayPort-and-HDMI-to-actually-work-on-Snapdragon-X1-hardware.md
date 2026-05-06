@@ -29,8 +29,78 @@ To make use of the available topology, we need DisplayPort DAI definitions to co
 
 So to not end up there we need the DisplayPort DAIs in the device tree.
 
+```
+	sound {
+		compatible = "qcom,x1e80100-sndcard";
+...
+		displayport-0-dai-link {
+			link-name = "DisplayPort0 Playback";
 
-The structure usually should be the same everywhere, adding this interface to use for the sound driver on all available display ports (except internal panel).
+			codec {
+				sound-dai = <&mdss_dp0>;
+			};
+
+			cpu {
+				sound-dai = <&q6apmbedai DISPLAY_PORT_RX_0>;
+			};
+
+			platform {
+				sound-dai = <&q6apm>;
+			};
+		};
+
+		displayport-1-dai-link {
+			link-name = "DisplayPort1 Playback";
+
+			codec {
+				sound-dai = <&mdss_dp1>;
+			};
+
+			cpu {
+				sound-dai = <&q6apmbedai DISPLAY_PORT_RX_1>;
+			};
+
+			platform {
+				sound-dai = <&q6apm>;
+			};
+		};
+
+		displayport-2-dai-link {
+			link-name = "DisplayPort2 Playback";
+
+			codec {
+				sound-dai = <&mdss_dp2>;
+			};
+
+			cpu {
+				sound-dai = <&q6apmbedai DISPLAY_PORT_RX_2>;
+			};
+
+			platform {
+				sound-dai = <&q6apm>;
+			};
+		};
+...
+&mdss_dp0 {
+	sound-name-prefix = "DisplayPort0";
+
+	status = "okay";
+};
+...
+&mdss_dp1 {
+	sound-name-prefix = "DisplayPort1";
+
+	status = "okay";
+};
+...
+&mdss_dp2 {
+	sound-name-prefix = "DisplayPort2";
+
+	status = "okay";
+};
+```
+
+The structure usually should be the same everywhere, adding this interface to use for the sound driver on all available display ports (except internal panel). For T14s this definition is already upstream.
 
 ## alsa-ucm-conf T14s-Hifi.conf
 
