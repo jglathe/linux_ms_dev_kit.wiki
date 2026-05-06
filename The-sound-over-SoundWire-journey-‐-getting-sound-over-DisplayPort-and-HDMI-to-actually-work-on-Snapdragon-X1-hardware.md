@@ -3,7 +3,7 @@ Things that seem easy and normal on Windows can be excessively hard on Linux. Fo
 Try the same on Linux and you are in a world of hurt very fast. There's lots of components that need to play together. ALSA, PulseAudio, Pipewire, Wireplumber. Soundcard (or SoC) drivers. Speaker protection of digital amplifiers. The topology of all the sources/sinks. The GUI. Usually the distro tries to navigate this minefield, and is quite successful with that, for instance Pop-OS. Still quirky, sometimes. This whole thing seemingly goes into overdrive when you try that on Qualcomm Snapdragon X1/Plus/Elite hardware (x1e80100). There it is a remote processor (Hexagon ADSP) that is crucial for the sound functionality, it does a lot of the processing. And, tbh, after a short while of tinkering with this you wish for a simpler setup, but it is what it is. This has been resolved mostly, but general support on all laptops is still not in sight, because device trees.
 
 
-<img width="500" height="1023" alt="LinuxSound" src="https://github.com/user-attachments/assets/1fc488e6-9266-4cfc-b93b-77b313a5e399" />
+<img width="250" height="512" alt="LinuxSound" src="https://github.com/user-attachments/assets/1fc488e6-9266-4cfc-b93b-77b313a5e399" />
 
 
 It's getting even wilder when you want to utilize the SoundWire component in the display interfaces. When I started tinkering with the Windows Dev Kit 2023, I read up on the DisplayPort interface and read about Soundwire for transmitting digital sound to the display. I thought 'cool, this should be relatively easy'. That was in 2023. Now, with enabling sound via DP / HDMI on the Lenovo T14s, I see a way to pull this off on the WDK, too.
@@ -23,7 +23,14 @@ Meanwhile there are topologies for the [T14s](https://github.com/linux-msm/audio
 
 ## Device Tree patches for your model
 
-To make use of the available topology, we need DisplayPort DAI definitions to connect the mdss_dp ports to the DISPLAY_PORT_RX devices in the topology. They need to be there, otherwise no sound via display. A curiosity I've seen is an Ubuntu 26.04 install on the Ideapad 5 2in1 which simply shows all available dp outputs as devices. Since the dt has no dp DAI links yet, the would never work - quite the letdown IMO.
+To make use of the available topology, we need DisplayPort DAI definitions to connect the mdss_dp ports to the DISPLAY_PORT_RX devices in the topology. They need to be there, otherwise no sound via display. A curiosity I've seen is an Ubuntu 26.04 install on the Ideapad 5 2in1 which simply shows all available dp outputs as devices. Since the dt has no dp DAI links yet, they would never work - quite the letdown, IMO.
+
+<img width="245" height="258" alt="ideapad5_audio_cropped" src="https://github.com/user-attachments/assets/563d2d62-39fe-4fe1-a62d-3e0afee84262" />
+
+So to not end up there we need the DisplayPort DAIs in the device tree.
+
+
+The structure usually should be the same everywhere, adding this interface to use for the sound driver on all available display ports (except internal panel).
 
 ## alsa-ucm-conf T14s-Hifi.conf
 
