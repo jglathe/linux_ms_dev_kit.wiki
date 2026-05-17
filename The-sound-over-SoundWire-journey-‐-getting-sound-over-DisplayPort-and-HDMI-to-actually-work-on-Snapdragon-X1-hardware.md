@@ -108,5 +108,7 @@ https://github.com/alsa-project/alsa-ucm-conf/pull/754
 
 ## adsp patches in the kernel
 
+[Those](https://lore.kernel.org/all/20260402081118.348071-1-srinivas.kandagatla@oss.qualcomm.com/) are already upstream when you are on 7.0, [a mitigating patch for sc8280xp](https://lore.kernel.org/all/20260514090607.2435484-1-srinivas.kandagatla@oss.qualcomm.com/) will be included in 7.1. The patches are required, though, for the bigger topologies that the independent streams generate. I managed to patch a subset of this into my 6.19 tree, working well, too.
 
+## other fun patches for sound in the kernel
  
