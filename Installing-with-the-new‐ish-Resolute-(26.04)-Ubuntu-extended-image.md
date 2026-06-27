@@ -4,6 +4,15 @@ This works so well one is inclined to believe the "Installation was succesful" m
 # Why???
 The ISO boots with a kernel that is built with [stubble](https://github.com/ubuntu/stubble), a DTB loading kernel stub. It has a list of HWIDs and a list of DTBs built into the kernel image, and can detect the model it is booted on. It selects the appropriate DTB file from the ones linked-in. For unsupported and "special" models, it doesn't know what to do, and just boots with an empty DTB, which invariably fails. The extended ISO adds menu entries and DTB files for the models the kernel can/should support, but doesn't have a DTB or HWIDs for. For this, the grub.cfg is extended with menu entries, and the DTB files are copied into the root directory. The rest of the ISO is not touched, especially not the casper/squashfs part. This lets the ISO boot these extra DTBs and if all goes well, install the OS on the SSD. The general setup with stubble is for grub without additionally specifying the device tree. But for the additional DTBs this line in the grub boot entries is required, or it won't boot.  
 
+## A word on creating the USB medium
+
+This appears to bi a little critical, as in how it is created. Normally, the ISO should just get written raw to an USB stick of appropriate size (16GB minimum). On Linux, just using dd (after uncompressing the image) or the disks tool will do nicely. On Windows, however, I would probably instinctively turn to Rufus and avoid Balena Etcher. Which appears to be wrong (as in doesn't work as epected). 
+
+My results:
+
+Rufus: Use dd mode to write the ISO.
+Balena Etcher: Works.
+
 # How
 
 **Remember we just installed the OS on the SSD. An optimal moment to make the changes described here. If you say "screw it, I do it later", put at least the devicetree statement into your grub.cfg and copy over the required DTB file from the KERNEL_PKG partition on the ISO to `/boot/`. This way it at least will boot after rebooting, but its not maintenance-safe.**
