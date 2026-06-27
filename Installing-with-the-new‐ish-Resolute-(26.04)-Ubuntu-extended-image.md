@@ -11,6 +11,7 @@ This appears to bi a little critical, as in how it is created. Normally, the ISO
 My results:
 
 Rufus: Use dd mode to write the ISO.
+
 Balena Etcher: Works.
 
 # How
