@@ -6,9 +6,12 @@ The ISO boots with a kernel that is built with [stubble](https://github.com/ubun
 
 ## A word on creating the USB medium
 
-This appears to bi a little critical, as in how it is created. Normally, the ISO should just get written raw to an USB stick of appropriate size (16GB minimum). On Linux, just using dd (after uncompressing the image) or the disks tool will do nicely. On Windows, however, I would probably instinctively turn to Rufus and avoid Balena Etcher. Which appears to be wrong (as in doesn't work as epected). 
+This appears to be a little critical, as in how it is created. Normally, the ISO should just get written raw to an USB stick of appropriate size (16GB minimum). On Linux, just using dd (after uncompressing the image) or the disks tool will do nicely. On Windows, however, I would probably instinctively turn to Rufus and avoid Balena Etcher. Which appears to be wrong (as in doesn't work as epected). 
 
-My results:
+### **Symptom: KERNEL_PKG partition is there but can't be mounted or is empty**
+That one makes the post-install work way harder. You don't get the required dtb from the ISO (it is locked out), and you can't really download a kernel to install as you don't have easily accessible disk space. Better to create a working stick and try the install again.
+
+### **My results:**
 
 Rufus: Use dd mode to write the ISO.
 
