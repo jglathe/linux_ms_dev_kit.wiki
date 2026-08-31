@@ -34,6 +34,12 @@ This step is very important for all cases IMO, it ensures a better fallback opti
 - mount the KERNEL_PKG partition from the image. Easiest by just klicking the KERNEL_PKG drive icon. It shows up on `/run/media/ubuntu/KERNEL_PKG` (or some guid of the ext4 filesystem). 
 - copy over the desired dtb in a shell: `sudo cp /run/media/ubuntu/KERNEL_PKG/<your dtb> /target/boot/`
 
+Even if we're using a new kernel later I would recommend to wire up the copied-over dtb to the boot entry. Since we can't rely on anything else to be installed (or work as we want it), we do this manually on every boot entry in `/target/boot/grub/grub.cfg`.
+
+- add an additional line at the end of all Linux boot entries you find: `devicetree	/boot/<your dtb>`
+
+The normal settings of the kernel installed by the installer will result in falling back to this statement when the hardware cannot be identified by Stubble. This ensures the installation boots, regardless of other things we try.
+
 With that we're ready to install a custom kernel and / or set up flash-kernel for better maintenance behaviour.
 
 ## Installing a new kernel
